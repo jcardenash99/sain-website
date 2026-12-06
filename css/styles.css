@@ -1,0 +1,14 @@
+/* Logos de marcas: todos en una caja del mismo tamaño */
+#marcas img {
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Fotos: todas del mismo tamaño, recortadas si hace falta */
+.foto {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+}

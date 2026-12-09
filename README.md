@@ -72,3 +72,5 @@ Organicé el contenido de las secciones Repuestos y Marcas con CSS Grid y Flexbo
 4. **Marcas:** envolví los logos en un `<div class="grid-marcas">` y usé `display: flex` con `flex-wrap: wrap` y `justify-content: center` para que queden alineados y centrados.
 5. **Adaptación al celular:** con `@media (max-width: 600px)` escribí reglas que solo se aplican cuando la pantalla mide 600 px o menos (menos espacio interno en las secciones y encabezado centrado). Para probarlo, achico la ventana del navegador o uso el modo celular (`F12` → `Ctrl+Shift+M`).
 6. **Error que me tocó resolver:** las tarjetas no mostraban las imágenes porque las fotos estaban en `.jpeg` y en el HTML las llamé `.jpg`. Aunque es el mismo formato, para el navegador son nombres distintos. Solución: dejar todas las fotos con la misma extensión y en minúscula.
+![Tarjetas de repuestos en computador](docs/capturas/fase-5-tarjetas-escritorio.jpg)
+![Tarjetas de repuestos en celular](docs/capturas/fase-5-tarjetas-celular.png)

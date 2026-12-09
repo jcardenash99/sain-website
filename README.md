@@ -49,3 +49,17 @@ En el enlace de WhatsApp (`<a>`) añadí dos atributos:
 ```
 
 > Pendiente: es posible que esta solución necesite ajustes más adelante, o que toque redimensionar algunas imágenes una por una.
+
+### Fase 4: Identidad visual con CSS
+Agregué identidad visual conectando el HTML con el CSS: el HTML define qué elementos hay y el CSS define cómo se ven.
+
+1. **Paleta de colores:** en `css/styles.css` creé la regla `:root { }`, donde se guardan los colores como **variables** (por ejemplo `--color-primario: #1A3C6E;`). Luego se usan en cualquier parte del CSS con `var(--color-primario)`, así que cambiar un color en un solo lugar actualiza toda la página.
+2. **Tipografía:** se agregó al HTML con tres etiquetas `<link>` dentro del `<head>` (dos `preconnect` y una de hoja de estilos), que vinculan la fuente con el servidor de Google Fonts. Después, en el CSS, la propiedad `font-family` del `body` indica que se use esa fuente.
+3. **Color de los títulos:** en el CSS se llama a las etiquetas `<h1>` y `<h2>` del HTML y se les asigna el color declarado antes en `:root` (con `var()`), junto con el espaciado entre líneas (`line-height`).
+4. **Encabezado:** en `<header>` uso `display: flex` para colocar los ítems en fila. Su posición se configura con:
+   - `flex-wrap: wrap`: si los elementos no caben en el ancho de la pantalla, pasan a la línea siguiente (útil en celular).
+   - `justify-content: space-between`: reparte el espacio horizontal, con el logo a un lado y el menú al otro.
+   - `align-items: center`: los centra en vertical.
+   - `gap`: deja un espacio entre elementos.
+5. **Tamaño de las cajas:** con `box-sizing: border-box` aplicado a todos los elementos (`*, *::before, *::after`), el `width` incluye el padding y el borde, lo que hace los tamaños más predecibles y evita desbordes horizontales.
+6. **Botón de WhatsApp:** creé la clase `.btn-whatsapp` en el CSS y la apliqué al enlace con `class="btn-whatsapp"`. Una clase permite reutilizar el mismo estilo en varios elementos.

@@ -63,3 +63,12 @@ Agregué identidad visual conectando el HTML con el CSS: el HTML define qué ele
    - `gap`: deja un espacio entre elementos.
 5. **Tamaño de las cajas:** con `box-sizing: border-box` aplicado a todos los elementos (`*, *::before, *::after`), el `width` incluye el padding y el borde, lo que hace los tamaños más predecibles y evita desbordes horizontales.
 6. **Botón de WhatsApp:** creé la clase `.btn-whatsapp` en el CSS y la apliqué al enlace con `class="btn-whatsapp"`. Una clase permite reutilizar el mismo estilo en varios elementos.
+### Fase 5: Diseño de las secciones
+Organicé el contenido de las secciones Repuestos y Marcas con CSS Grid y Flexbox, y adapté la página al celular.
+
+1. **Tarjetas de repuestos:** en el HTML cada categoría quedó dentro de una etiqueta `<article class="tarjeta">` con su imagen, un título `<h3>` y una descripción `<p>`. Todas las tarjetas se agrupan en un `<div class="grid-tarjetas">`, una caja genérica que sirve para agrupar elementos.
+2. **CSS Grid:** en el CSS, `display: grid` organiza los elementos en filas y columnas (Flexbox solo lo hace en una dirección). Con `grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))` se crean tantas columnas como quepan, de mínimo 240 px, y la unidad `1fr` reparte el espacio sobrante. Por eso en computador se ven varias tarjetas por fila y en celular una sola, sin escribir reglas aparte.
+3. **Apariencia de las tarjetas:** `box-shadow` agrega una sombra suave y `border-radius` redondea las esquinas.
+4. **Marcas:** envolví los logos en un `<div class="grid-marcas">` y usé `display: flex` con `flex-wrap: wrap` y `justify-content: center` para que queden alineados y centrados.
+5. **Adaptación al celular:** con `@media (max-width: 600px)` escribí reglas que solo se aplican cuando la pantalla mide 600 px o menos (menos espacio interno en las secciones y encabezado centrado). Para probarlo, achico la ventana del navegador o uso el modo celular (`F12` → `Ctrl+Shift+M`).
+6. **Error que me tocó resolver:** las tarjetas no mostraban las imágenes porque las fotos estaban en `.jpeg` y en el HTML las llamé `.jpg`. Aunque es el mismo formato, para el navegador son nombres distintos. Solución: dejar todas las fotos con la misma extensión y en minúscula.

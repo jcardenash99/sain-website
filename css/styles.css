@@ -29,8 +29,7 @@ h1, h2 {
 /* ===== Encabezado y menú ===== */
 header {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1.5rem;
@@ -38,14 +37,16 @@ header {
 }
 
 header img {
-  height: 100px;
+  height: 180px;
   width: auto;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-evenly;
   gap: 1.25rem;
+  width: 100%;
 }
 
 nav a {
@@ -157,12 +158,62 @@ footer {
   }
 
   header {
-    justify-content: center;
     text-align: center;
   }
 
   nav {
     justify-content: center;
     gap: 0.75rem;
+  }
+}
+
+html {
+  /* Desplazamiento lento al elegir un atajo */
+  scroll-behavior: smooth;
+}
+
+.whatsapp-flotante {
+  /* boton flotante de Whatsapp */
+  position: fixed;/* Posición del botón fija */
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  padding: 0.8rem 1.2rem;
+  background: var(--verde-whatsapp);
+  color: var(--color-blanco);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--color-blanco);
+  color: var(--color-blanco);
+  font-size: 1.1rem;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+  }
+
+  nav.abierto {
+    display: block;
+    text-align: center;
+    outline: 2px solid red; /* temporal, para ver la caja */
+  }
+
+  nav.abierto a {
+    display: block;
+    padding: 0.6rem 0;
   }
 }

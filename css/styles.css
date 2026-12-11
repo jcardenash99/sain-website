@@ -209,7 +209,6 @@ html {
   nav.abierto {
     display: block;
     text-align: center;
-    outline: 2px solid red; /* temporal, para ver la caja */
   }
 
   nav.abierto a {

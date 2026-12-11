@@ -74,3 +74,15 @@ Organicé el contenido de las secciones Repuestos y Marcas con CSS Grid y Flexbo
 6. **Error que me tocó resolver:** las tarjetas no mostraban las imágenes porque las fotos estaban en `.jpeg` y en el HTML las llamé `.jpg`. Aunque es el mismo formato, para el navegador son nombres distintos. Solución: dejar todas las fotos con la misma extensión y en minúscula.
 ![Tarjetas de repuestos en computador](docs/capturas/fase-5-tarjetas-escritorio.jpg)
 ![Tarjetas de repuestos en celular](docs/capturas/fase-5-tarjetas-celular.jpg)
+### Fase 6: Detalles con JavaScript
+Agregué tres mejoras de interacción: el desplazamiento suave, el botón flotante de WhatsApp y el menú desplegable para celular.
+
+1. **Desplazamiento suave:** con `scroll-behavior: smooth` en la etiqueta `html` del CSS, cuando se oprime un atajo del menú la página se desliza hacia la sección en lugar de saltar.
+2. **Botón flotante de WhatsApp:** en el HTML es una etiqueta `<a class="whatsapp-flotante">` con el texto "WhatsApp" y el enlace con el número (`wa.me/57...`), con `target="_blank"` y `rel="noopener noreferrer"`. En el CSS se manejan sus características y su interacción con la interfaz: `position: fixed` lo deja pegado a la pantalla aunque se haga scroll, `right` y `bottom` lo ubican en la esquina inferior derecha y `z-index` lo pone por encima de los demás elementos.
+3. **Menú desplegable para celular:**
+   - **HTML:** agregué un `<button class="menu-toggle">` dentro del `<header>` y le puse `id="menu"` a la etiqueta `<nav>`. Los atributos `aria-expanded` y `aria-controls` indican a los lectores de pantalla si el menú está abierto o cerrado.
+   - **CSS:** el botón está oculto por defecto y solo se muestra dentro de `@media (max-width: 600px)`. En esa misma media query el `<nav>` queda con `display: none`, y la clase `nav.abierto` lo vuelve a mostrar.
+   - **JavaScript:** creé `js/main.js`, enlazado con `<script src="js/main.js">` antes de `</body>`. Con `addEventListener("click", ...)` el botón ejecuta una función que usa `classList.toggle("abierto")` para poner o quitar la clase `abierto` del menú. También cierra el menú cuando se elige una sección. El diseño queda en el CSS y la lógica en el JavaScript.
+4. **Error que me tocó resolver:** el menú desplegable no mostraba las opciones, aunque el botón sí reaccionaba. Por accidente había dejado una etiqueta `<nav>` adicional dentro de la del menú. La regla `nav { display: none; }` del CSS se aplicaba también a la interna, así que el menú abría, pero su contenido seguía oculto. Lo solucioné dejando un solo `<nav id="menu">`. Para encontrarlo usé las herramientas de desarrollo del navegador (`F12` → Elements), donde vi que el JavaScript sí funcionaba y que el problema estaba en la estructura del HTML.
+
+![Boton de Whatsapp flotante y menu desplegado en celular](docs/capturas/boton_whatsapp_flotante_y_menu_desplegado.png)

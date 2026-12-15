@@ -14,3 +14,13 @@ menu.querySelectorAll("a").forEach((enlace) => {
     botonMenu.setAttribute("aria-expanded", "false");
   });
 });
+
+const contenedorMapa = document.querySelector("#mapa");
+const botonMapa = contenedorMapa.querySelector(".mapa-boton");
+
+botonMapa.addEventListener("click", () => {
+  const iframe = document.createElement("iframe");
+  iframe.src = contenedorMapa.dataset.src;
+  iframe.title = "Mapa de Surtidor Autoindustrial SAIN";
+  contenedorMapa.replaceChildren(iframe);
+});

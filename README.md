@@ -101,4 +101,4 @@ Con esto, el puntaje de buenas prácticas subió a 100.
 
 **Error que me tocó resolver:** después del cambio, el puntaje bajó a 73 y la consola mostraba `TypeError: Cannot read properties of null`. El JavaScript no encontraba el elemento `#mapa` porque no había guardado los cambios en el HTML (`Ctrl+S`), así que el `<iframe>` viejo seguía cargando. Para evitar este tipo de error, agregué `if (contenedorMapa)` en el JavaScript, que ejecuta el código solo si el elemento existe.
 
-![Ícono de pestaña en navegador](docs/capturas/icono_pestana)
+![Ícono de pestaña en navegador](docs/capturas/icono_pestana.jpg)

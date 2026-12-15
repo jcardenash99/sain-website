@@ -86,3 +86,19 @@ Agregué tres mejoras de interacción: el desplazamiento suave, el botón flotan
 4. **Error que me tocó resolver:** el menú desplegable no mostraba las opciones, aunque el botón sí reaccionaba. Por accidente había dejado una etiqueta `<nav>` adicional dentro de la del menú. La regla `nav { display: none; }` del CSS se aplicaba también a la interna, así que el menú abría, pero su contenido seguía oculto. Lo solucioné dejando un solo `<nav id="menu">`. Para encontrarlo usé las herramientas de desarrollo del navegador (`F12` → Elements), donde vi que el JavaScript sí funcionaba y que el problema estaba en la estructura del HTML.
 
 ![Boton de Whatsapp flotante y menu desplegado en celular](docs/capturas/boton_whatsapp_flotante_y_menu_desplegado.png)
+
+### Fase 7: Pulido para publicar
+En esta etapa me encargué principalmente de establecer el ícono de la pestaña (favicon) para computador y app móvil con la plataforma realfavicongenerator.net. Además, con ayuda de Squoosh, procesé las imágenes para que pesen menos y la página consuma menos datos.
+
+**Auditoría con Lighthouse:** aprendí a realizar una auditoría de la página. Para acceder se abre DevTools (`F12`) y se busca la pestaña **Lighthouse**, donde se analiza la versión móvil. El primer resultado fue: rendimiento 92, accesibilidad 91, buenas prácticas 77 y SEO 100.
+
+El puntaje bajo de buenas prácticas se debía principalmente al mapa de Google incrustado en la página, porque el `<iframe>` carga 27 cookies de terceros apenas se abre la página. Por eso cambié la forma de mostrar el mapa:
+- **HTML:** reemplacé el `<iframe>` por un `<div class="mapa">` con un botón "Ver mapa", que le pregunta al usuario si quiere verlo. La URL del mapa queda guardada en el atributo `data-src`, sin cargarse.
+- **CSS:** agregué tres reglas: `.mapa` (la caja donde queda el mapa), `.mapa-boton` (las características del botón) y `.mapa iframe` (el tamaño del mapa una vez cargado).
+- **JavaScript:** en `main.js`, cuando el usuario hace clic en el botón, el código crea el `<iframe>` con `createElement`, le asigna la URL guardada en `data-src` y reemplaza el botón por el mapa con `replaceChildren`. Así Google no recibe ninguna petición hasta que alguien lo pide.
+
+Con esto, el puntaje de buenas prácticas subió a 100.
+
+**Error que me tocó resolver:** después del cambio, el puntaje bajó a 73 y la consola mostraba `TypeError: Cannot read properties of null`. El JavaScript no encontraba el elemento `#mapa` porque no había guardado los cambios en el HTML (`Ctrl+S`), así que el `<iframe>` viejo seguía cargando. Para evitar este tipo de error, agregué `if (contenedorMapa)` en el JavaScript, que ejecuta el código solo si el elemento existe.
+
+![Ícono de pestaña en navegador](docs/capturas/icono_pestana)
